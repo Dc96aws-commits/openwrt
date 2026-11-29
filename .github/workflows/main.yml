@@ -45,6 +45,8 @@ jobs:
           git clone --depth 1 https://github.com/sbwml/v2ray-geodata package/v2ray-geodata
           git clone --depth 1 https://github.com/destan19/OpenAppFilter.git package/OpenAppFilter
           ./scripts/feeds install -a
+          # 兜底关闭 rust ci-llvm 下载防止 404
+          sed -i 's/--set=llvm.download-ci-llvm=true/--set=llvm.download-ci-llvm=false/g' feeds/packages/lang/rust/Makefile 2>/dev/null || true
 
       - name: Preload OpenClash Meta core and set default IP & Argon theme
         working-directory: openwrt
@@ -101,7 +103,7 @@ jobs:
           CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Xray=y
           CONFIG_PACKAGE_luci-app-passwall_INCLUDE_SingBox=y
           CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Hysteria=y
-          CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Shadowsocks_Rust_Client=y
+          # CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Shadowsocks_Rust_Client is not set
           CONFIG_PACKAGE_luci-app-nikki=y
           CONFIG_PACKAGE_luci-i18n-nikki-zh-cn=y
           CONFIG_PACKAGE_luci-app-homeproxy=y
